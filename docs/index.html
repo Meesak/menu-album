@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2a1259">
+<title>The Salaya — Menu Album</title>
+<!--
+  หน้าห่อ (wrapper) — ฝังเว็บแอป Apps Script เต็มจอใน iframe เพื่อไม่ให้ลูกค้าเห็นแถบฟ้า
+  "แอปพลิเคชันนี้สร้างโดยผู้ใช้ Google Apps Script"
+
+  สิ่งที่ต้องแก้มีบรรทัดเดียว: EXEC_URL ด้านล่าง ให้ใส่ลิงก์ /exec ของ Deploy (Web app) ของคุณ
+  หน้านี้ส่งต่อทุกพารามิเตอร์ (?app=menu2&t=...&set=...&lang=...) และ #hash ให้เว็บแอปตามเดิม
+  ลิงก์ QR ที่สร้างผ่านหน้านี้จึงใช้ได้เหมือนลิงก์ /exec ตรงๆ
+  ฝั่ง Apps Script: doGet ต้องตั้ง .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
+-->
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#2a1259;color:#f3e3a6;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block;background:#2a1259}
+  #msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    padding:24px;text-align:center;line-height:1.6;font-size:16px}
+  #msg[hidden]{display:none}
+  #msg b{display:block;font-size:18px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div id="msg">กำลังโหลด…</div>
+<iframe id="f" title="The Salaya Menu Album" allow="clipboard-write; fullscreen" allowfullscreen hidden></iframe>
+<noscript><div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:#2a1259;color:#f3e3a6">กรุณาเปิด JavaScript ในเบราว์เซอร์เพื่อใช้งานหน้านี้</div></noscript>
+<script>
+(function () {
+  // ▼▼▼ แก้บรรทัดนี้บรรทัดเดียว: ใส่ลิงก์ /exec ของเว็บแอป (Deploy → Web app) ▼▼▼
+  var EXEC_URL = 'PASTE_EXEC_URL_HERE';
+  // ▲▲▲
+
+  var msg = document.getElementById('msg');
+  var f = document.getElementById('f');
+  // ต้องเป็น https://script.google.com/…/exec เท่านั้น (กันตั้งค่าผิดหรือถูกแก้ให้ฝังเว็บอื่น)
+  var valid = /^https:\/\/script\.google\.com\/[A-Za-z0-9_\-\/.]*macros\/[A-Za-z0-9_\-\/.]*\/exec$/.test(EXEC_URL);
+  if (!valid) {
+    msg.innerHTML = '<div><b>หน้านี้ยังไม่ได้ตั้งค่าลิงก์ระบบ</b>เจ้าของระบบต้องใส่ลิงก์ /exec ในบรรทัด EXEC_URL ของไฟล์ index.html</div>';
+    return;
+  }
+  // ส่งต่อ query string และ hash แบบตัวต่อตัว (ไม่ decode/encode ใหม่) เพื่อให้โทเค็น QR ไม่เพี้ยน
+  f.src = EXEC_URL + location.search + location.hash;
+  f.hidden = false;
+  msg.hidden = true;
+})();
+</script>
+</body>
+</html>
